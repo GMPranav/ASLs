@@ -1,3 +1,6 @@
+// ARCHIVED: this script has moved and is no longer updated here. Get it from:
+// https://github.com/PoPRuns/PoP.AutoSplitters/blob/main/pop1_apple.asl
+
 // Game:           Prince of Persia v1.4
 // Emulator:       DOSBox 0.74-3
 // DOS version by: ThePedMeister, Karlgamer, WinterThunder, Smathlax, GMP, eien86
