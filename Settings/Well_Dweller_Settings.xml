@@ -1,0 +1,1629 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A setting watches one of:
+       Var="name"   a game variable. Index="n" picks one entry of an array.
+       Flag="name"  a persistent flag
+       Room="name"  splits on entering that room
+
+     Var and Flag split when they change to Value (default 1).
+     Settings are off by default. State="true" turns one on.
+
+     To add a setting, put it inside a category. Give it a unique Id.
+     Order the attributes like this, one line each:
+       1. Id, Label
+       2. ToolTip
+       3. Var/Index, Flag or Room, then Value and State if needed
+-->
+<Settings>
+	<Setting Id="Feathers" Label="Golden Feathers" State="true" ToolTip="Split upon getting a golden feather.">
+        <Setting
+            Id="Feather_AutumnForest" Label="Autumn Forest"
+            ToolTip="Getting the feather in 'Autumn Forest'."
+            Flag="feather_fest" State="true"
+        />
+        <Setting
+            Id="Feather_LookoutTower" Label="Lookout Tower"
+            ToolTip="Getting the feather in 'Lookout Tower'."
+            Flag="feather_upper" State="true"
+        />
+        <Setting
+            Id="Feather_MidnightDrench" Label="Midnight Drench"
+            ToolTip="Getting the feather in 'Midnight Drench'."
+            Flag="feather_rain" State="true"
+        />
+		<Setting
+            Id="Feather_Squinton" Label="Squinton's Birthday"
+            ToolTip="Getting the feather for attending Squinton's birthday."
+            Flag="squintons_birthday" State="true"
+        />
+		<Setting
+            Id="Feather_Looter" Label="Stitching back Looter"
+            ToolTip="Getting the feather for stitching back Looter."
+            Flag="find_looter_end" State="true"
+        />
+		<Setting
+            Id="Feather_Drains" Label="The Drains"
+            ToolTip="Getting the feather after 'The Drains'."
+            Flag="feather_drain" State="true"
+        />
+		<Setting
+            Id="Feather_WebdrenchInn" Label="Webdrench Inn"
+            ToolTip="Getting the feather after 'Webdrench Inn'."
+            Flag="feather_web" State="true"
+        />
+    </Setting>
+    <Setting Id="Abilities" Label="Abilities" State="true" ToolTip="Split upon getting new abilities.">
+		<Setting
+            Id="Ability_Slingshot" Label="Slingshot"
+            ToolTip="Fetting 'Sling'."
+            Var="up_sling" State="true"
+        />
+        <Setting
+            Id="Ability_Climb" Label="Climb"
+            ToolTip="Getting 'Climb'."
+            Var="up_climb" State="true"
+        />
+		<Setting
+            Id="Ability_TentTravel" Label="Tent Travel"
+            ToolTip="Getting 'Tent Travel'."
+            Flag="tent_travel" State="true"
+        />
+        <Setting
+            Id="Ability_Hover" Label="Hover"
+            ToolTip="Getting 'Hover'."
+            Var="up_hover" State="true"
+        />
+		<Setting
+            Id="Ability_WindRide" Label="Wind Ride"
+            ToolTip="Getting 'WindRide'."
+            Var="up_wind_ride" State="true"
+        />
+        <Setting
+            Id="Ability_UnlimitedStamina" Label="Endless Climb"
+            ToolTip="Getting 'Unlimited Stamina'."
+            Var="up_unlimited_stamina" State="true"
+        />
+        <Setting
+            Id="Ability_WallSling" Label="Wall Sling"
+            ToolTip="Getting 'Wall Sling'."
+            Var="up_wall_sling" State="true"
+        />
+		<Setting
+            Id="Ability_Soar" Label="Soar"
+            ToolTip="Getting Soar."
+            Var="up_fly" State="true"
+        />
+		<Setting
+            Id="Ability_Submarine" Label="Submarine"
+            ToolTip="Getting access to the submarine."
+            Var="up_boat" State="true"
+        />
+		<Setting
+            Id="Ability_Torpedo" Label="Torpedo"
+            ToolTip="Getting the 'Torpedo' for the submarine."
+            Flag="torpedo" State="true"
+        />
+    </Setting>
+    <Setting Id="Locations" Label="Locations" State="false" ToolTip="Split upon entering a location.">
+		<Setting
+            Id="Location_AutumnForest_FirstVisit" Label="Autumn Forest (First entry)"
+            ToolTip="Entering 'Autumn Forest' for the first time."
+            Flag="Autumn Forest" State="false"
+        />
+		<Setting
+            Id="Location_BurialVault_FirstVisit" Label="Burial Vault (First entry)"
+            ToolTip="Entering 'Burial Vault' for the first time."
+            Flag="Burial Vault" State="false"
+        />
+		<Setting
+            Id="Location_BurialVault_Entrance" Label="Burial Vault (From Midnight Drench)"
+            ToolTip="Entering 'Burial Vault' from 'Midnight Drench'."
+            Room="AT_01" State="false"
+        />
+		<Setting
+            Id="Location_DesiccatedCastle_FirstVisit" Label="Desiccated Castle (First entry)"
+            ToolTip="Entering 'Desiccated Castle' for the first time."
+            Flag="Desiccated Castle" State="false"
+        />
+		<Setting
+            Id="Location_DollmakersHouse_FirstVisit" Label="Dollmaker's House (First entry)"
+            ToolTip="Entering 'Dollmaker's House' for the first time."
+            Flag="Dollmaker's House" State="false"
+        />
+		<Setting
+            Id="Location_GravenValley_FirstVisit" Label="GravenValley (First entry)"
+            ToolTip="Entering 'GravenValley' for the first time."
+            Flag="GravenValley" State="false"
+        />
+		<Setting
+            Id="Location_HuntersCabin_FirstVisit" Label="Hunter's Cabin (First entry)"
+            ToolTip="Entering 'Hunter's Cabin' for the first time."
+            Flag="Hunter's Cabin" State="false"
+        />
+		<Setting
+            Id="Location_LookoutTower_FirstVisit" Label="Lookout Tower (First entry)"
+            ToolTip="Entering 'Lookout Tower' for the first time."
+            Flag="Lookout Tower" State="false"
+        />
+		<Setting
+            Id="Location_MidnightDrench_FirstVisit" Label="Midnight Drench (First entry)"
+            ToolTip="Entering 'Midnight Drench' for the first time."
+            Flag="Midnight Drench" State="false"
+        />
+		<Setting
+            Id="Location_QueensCastle_FirstVisit" Label="Queen's Castle (First entry)"
+            ToolTip="Entering 'Queen's Castle' for the first time."
+            Flag="Queen's Castle" State="false"
+        />
+		<Setting
+            Id="Location_QueensCastle_QueensRoom" Label="Queen's Castle (Queen's Room)"
+            ToolTip="Entering the Queen's Room in 'Queen's Castle'."
+            Room="AQ_Boss" State="false"
+        />
+		<Setting
+            Id="Location_TheBog_FirstVisit" Label="The Bog (First entry)"
+            ToolTip="Entering 'The Bog' for the first time."
+            Flag="The Bog" State="false"
+        />
+		<Setting
+            Id="Location_TheDeep_FirstVisit" Label="The Deep (First entry)"
+            ToolTip="Entering 'The Deep' for the first time."
+            Flag="The Deep" State="false"
+        />
+		<Setting
+            Id="Location_TheDocks_FirstVisit" Label="The Docks (First entry)"
+            ToolTip="Entering 'The Docks' for the first time."
+            Flag="The Docks" State="false"
+        />
+		<Setting
+            Id="Location_TheDrains_FirstVisit" Label="The Drains (First entry)"
+            ToolTip="Entering 'The Drains' for the first time."
+            Flag="The Drains" State="false"
+        />
+		<Setting
+            Id="Location_WebdrenchInn_FirstVisit" Label="Webdrench Inn (First entry)"
+            ToolTip="Entering 'Webdrench Inn' for the first time."
+            Flag="Webdrench Inn" State="false"
+        />
+		<Setting
+            Id="Location_WebdrenchInn_StartChase" Label="Webdrench Inn (Room where the chase starts)"
+            ToolTip="Entering the room where the chase with the Innkeeper starts."
+            Room="AW_27" State="false"
+        />
+	</Setting>
+    <Setting Id="Bosses" Label="Bosses" State="true" ToolTip="Split upon starting or defeating a boss.">
+		<Setting
+            Id="Boss_Groundskeeper_Start" Label="The Groundskeeper (Started)"
+            ToolTip="Starting the fight vs 'The Groundskeeper'."
+            Flag="AN_Bossrestart" State="false"
+        />
+		<Setting
+            Id="Boss_Groundskeeper_End" Label="The Groundskeeper (Defeated)"
+            ToolTip="Defeating 'The Groundkeeper'."
+            Flag="groundskeeper" State="false"
+        />
+		<Setting
+            Id="Boss_MiniBug_End" Label="Mini Bug"
+            ToolTip="Defeating the 'Mini Bug' in 'The Bog'."
+            Flag="bug_mini" State="false"
+        />
+		<Setting
+            Id="Boss_Swarm_Start" Label="The Swarm (Started)"
+            ToolTip="Starting the fight vs 'The Swarm'."
+            Flag="AB_Bossrestart" State="false"
+        />
+		<Setting
+            Id="Boss_Swarm_End" Label="The Swarm (Defeated)"
+            ToolTip="Defeating 'The Swarm'."
+            Flag="swarm_boss" State="false"
+        />
+		<Setting
+            Id="Boss_LadyOfDrains_Start" Label="Lady of the Drains (Started)"
+            ToolTip="Starting the fight vs 'Lady of the Drains'."
+            Flag="AP_Bossrestart" State="false"
+        />
+		<Setting
+            Id="Boss_LadyOfDrains_End" Label="Lady of the Drains (Defeated)"
+            ToolTip="Defeating 'Lady of the Drains'."
+            Flag="drain_boss" State="false"
+        />
+		<Setting
+            Id="Boss_LidaTheTerrible_Start" Label="Lida the Terrible (Started)"
+            ToolTip="Starting the fight vs 'Lida the Terrible'."
+            Flag="AD_Bossrestart" State="false"
+        />
+		<Setting
+            Id="Boss_LidaTheTerrible_End" Label="Lida the Terrible (Defeated)"
+            ToolTip="Defeating 'Lida the Terrible'."
+            Flag="hungry_witch" State="false"
+        />
+		<Setting
+            Id="Boss_Starsinger_Start" Label="Starsinger (Started)"
+            ToolTip="Starting the fight vs 'Starsinger'."
+            Flag="AG_Bossrestart" State="false"
+        />
+		<Setting
+            Id="Boss_Starsinger_End" Label="Starsinger (Defeated)"
+            ToolTip="Defeating 'Starsinger'."
+            Flag="moon_boss" State="false"
+        />
+		<Setting
+            Id="Boss_ShrineOfSevenSons_Start" Label="Shrine of the Seven Sons (Started)"
+            ToolTip="Starting the fight vs 'Shrine of the Seven Sons'."
+            Flag="AL_Bossrestart" State="false"
+        />
+        <Setting
+            Id="Boss_ShrineOfSevenSons_End" Label="Shrine of the Seven Sons (Defeated)"
+            ToolTip="Defeating 'Shrine of the Seven Sons'."
+            Flag="sevensons" State="false"
+        />
+		<Setting
+            Id="Boss_King_Start" Label="Forest King (Started)"
+            ToolTip="Starting the fight vs 'Forest King'."
+            Flag="AF_Bossrestart" State="false"
+        />
+        <Setting
+            Id="Boss_King_End" Label="Forest King (Defeated)"
+            ToolTip="Defeating 'Forest King'."
+            Flag="king_boss" State="false"
+        />
+		<Setting
+            Id="Boss_CreatureFromTheDeep_Start" Label="Creature from the Deep (Started)"
+            ToolTip="Starting the fight vs 'Creature from the Deep'."
+            Var="AK_Bossrestart" State="false"
+        />
+        <Setting
+            Id="Boss_CreatureFromTheDeep_End" Label="Creature from the Deep (Defeated)"
+            ToolTip="Defeating 'Creature from the Deep'."
+            Var="up_boat" State="false"
+        />
+		<Setting
+            Id="Boss_TheColony_Start" Label="The Colony (Started)"
+            ToolTip="Starting the fight vs 'The Colony'."
+            Flag="AE_Bossrestart" State="false"
+        />
+        <Setting
+            Id="Boss_TheColony_End" Label="The Colony (Defeated)"
+            ToolTip="Defeating 'The Colony'."
+            Flag="deepboss" State="false"
+        />
+		<Setting
+            Id="Boss_DollmakersMirror_Start" Label="Dollmaker's Mirror (Started)"
+            ToolTip="Starting the fight vs 'Dollmaker's Mirror'."
+            Flag="AU_Bossrestart" State="false"
+        />
+        <Setting
+            Id="Boss_DollmakersMirror_End" Label="Dollmaker's Mirror (Defeated)"
+            ToolTip="Defeating 'Dollmaker's Mirror'."
+            Flag="mirror_boss" State="false"
+        />
+		<Setting
+            Id="Boss_Gravedigger_Start" Label="Gravedigger (Started)"
+            ToolTip="Starting the fight vs 'Gravedigger'."
+            Flag="AT_Bossrestart" State="false"
+        />
+        <Setting
+            Id="Boss_Gravedigger_End" Label="Gravedigger (Defeated)"
+            ToolTip="Defeating 'Gravedigger'."
+            Flag="gravedigger" State="false"
+        />
+		<Setting
+            Id="Boss_SilverDoll_Start" Label="Silver Doll (Started)"
+            ToolTip="Starting the fight vs 'Silver Doll'."
+            Flag="AQ_14restart" State="false"
+        />
+        <Setting
+            Id="Boss_SilverDoll_End" Label="Silver Doll (Defeated)"
+            ToolTip="Defeating 'Silver Doll'."
+            Flag="silverdoll" State="false"
+        />
+		<Setting
+            Id="Boss_TheQueen_Start" Label="The Queen (Started)"
+            ToolTip="Starting the fight vs 'The Queen'."
+            Flag="AQ_Bossrestart" State="false"
+        />
+        <Setting
+            Id="Boss_TheQueen_End" Label="The Queen (Defeated)"
+            ToolTip="Defeating 'The Queen'."
+            Flag="beat_queen" State="true"
+        />
+	</Setting>
+    <Setting Id="TimeTrials" Label="Time Trials" State="false" ToolTip="Split upon finishing a Time Trial.">
+		<Setting
+            Id="TimeTrial_AutumnForest" Label="Autumn Forest"
+            ToolTip="Finishing the Time Trial in 'Autumn Forest'."
+            Flag="challengeAX_09" State="true"
+        />
+		<Setting
+            Id="TimeTrial_DessicatedCastle" Label="Dessicated Castle"
+            ToolTip="Finishing the Time Trial in 'Dessicated Castle'."
+            Flag="challengeAX_05" State="true"
+        />
+		<Setting
+            Id="TimeTrial_DollmakersHouse" Label="Dollmaker's House"
+            ToolTip="Finishing the Time Trial in 'Dollmaker's House'."
+            Flag="challengeAX_10" State="true"
+        />
+		<Setting
+            Id="TimeTrial_GravenValley" Label="GravenValley"
+            ToolTip="Finishing the Time Trial in 'GravenValley'."
+            Flag="challengeAX_03" State="true"
+        />
+		<Setting
+            Id="TimeTrial_HuntersCabin" Label="Hunter's Cabin"
+            ToolTip="Finishing the Time Trial in 'Hunter's Cabin'."
+            Flag="challengeAX_06" State="true"
+        />
+		<Setting
+            Id="TimeTrial_MidnightDrench" Label="Midnight Drench"
+            ToolTip="Finishing the Time Trial in 'Midnight Drench'."
+            Flag="challengeAX_08" State="true"
+        />
+		<Setting
+            Id="TimeTrial_NightGarden" Label="Night Garden"
+            ToolTip="Finishing the Time Trial in 'Night Garden'."
+            Flag="challengeAX_01B" State="true"
+        />
+		<Setting
+            Id="TimeTrial_Bog" Label="The Bog"
+            ToolTip="Finishing the Time Trial in 'The Bog'."
+            Flag="challengeAX_02" State="true"
+        />
+		<Setting
+            Id="TimeTrial_TheDocks" Label="The Docks"
+            ToolTip="Finishing the Time Trial in 'TheDocks'."
+            Flag="challengeAX_07" State="true"
+        />
+		<Setting
+            Id="TimeTrial_Drains" Label="The Drains"
+            ToolTip="Finishing the Time Trial in 'The Drains'."
+            Flag="challengeAX_04" State="true"
+        />
+	</Setting>
+    <Setting Id="Gates" Label="Opening Gates" State="false" ToolTip="Split upon activating or opening gates to areas.">
+		<Setting
+            Id="Gate_GravenToDocks_Left" Label="Gate from 'GravenValley' to 'The Docks' (Left)"
+            ToolTip="Activating the left side of the gate leading to 'The Docks' from 'GravenValley'."
+            Flag="AD_35-1344-3488" State="true"
+        />
+		<Setting
+            Id="Gate_GravenToDocks_Right" Label="Gate from 'GravenValley' to 'The Docks' (Right)"
+            ToolTip="Activating the right side of the gate leading to 'The Docks' from 'GravenValley'."
+            Flag="AD_35-3232-3488" State="true"
+        />
+        <Setting
+            Id="Gate_AutumnForest_Left" Label="Gate to 'Autumn Forest' (Left)"
+            ToolTip="Activating the left side of the gate to 'Autumn Forest'."
+            Flag="AN_32-1994-3339" State="true"
+        />
+        <Setting
+            Id="Gate_AutumnForest_Right" Label="Gate to 'Autumn Forest' (Right)"
+            ToolTip="Activating the right side of the gate to 'Autumn Forest'."
+            Flag="AN_32-3766-3339" State="true"
+        />
+        <Setting
+            Id="Gate_DessicatedCastle_Left" Label="Gate to 'Dessicated Castle' (Left)"
+            ToolTip="Activating the left side of the gate to 'Dessicated Castle'."
+            Flag="castlegate1" State="true"
+        />
+        <Setting
+            Id="Gate_DessicatedCastle_Right" Label="Gate to 'Dessicated Castle' (Right)"
+            ToolTip="Activating the right side of the gate to 'Dessicated Castle'."
+            Flag="castlegate2" State="true"
+        />
+		<Setting
+            Id="Gate_TheDeep_Left" Label="Gate to the final area of 'The Deep' (Left)"
+            ToolTip="Activating the left side of the gate to the boss in 'The Deep'."
+            Flag="deepgate1" State="true"
+        />
+		<Setting
+            Id="Gate_TheDeep_Right" Label="Gate to the final area of 'The Deep' (Right)"
+            ToolTip="Activating the right side of the gate to the boss in 'The Deep'."
+            Flag="deepgate2" State="true"
+        />
+		<Setting
+            Id="Gate_SevenFeathersDoor" Label="Gate to 'Queen's Castle'"
+            ToolTip="Opening the 7 feathers door leading to 'Queen's Castle'."
+            Flag="7fgate_unlocked" State="true"
+        />
+	</Setting>
+    <Setting Id="Family" Label="Rescuing Family" State="true" ToolTip="Split upon rescuing a family member.">
+		<Setting
+            Id="Family_Egbert" Label="Egbert"
+            ToolTip="Rescuing 'Egbert', the GOAT."
+            Var="family" Index="0" State="true"
+        />
+        <Setting
+            Id="Family_Twins" Label="Thistle and Thimble"
+            ToolTip="Rescuing 'Thistle' and 'Thimble'."
+            Var="family" Index="1" State="false"
+        />
+        <Setting
+            Id="Family_Magda" Label="Magda"
+            ToolTip="Rescuing 'Magda'."
+            Var="family" Index="2" State="false"
+        />
+	</Setting>
+    <Setting Id="Items" Label="Pickable Items" State="false" ToolTip="Split upon getting an item.">
+		<Setting
+            Id="Item_Match" Label="Matchstick"
+            ToolTip="Getting Matchstick."
+            Var="has_match" State="false"
+        />
+		<Setting
+            Id="Item_OilVial_1" Label="Oil Vial (1)"
+            ToolTip="Getting your first Oil Vial."
+            Var="health_vials_max" Value="1" State="false"
+        />
+		<Setting
+            Id="Item_OilVial_2" Label="Oil Vial (2)"
+            ToolTip="Getting your second Oil Vial."
+            Var="health_vials_max" Value="2" State="false"
+        />
+		<Setting
+            Id="Item_FlamingVessel_1" Label="Flaming Vessel (1)"
+            ToolTip="Getting your first Flaming Vessel."
+            Var="collected_potions" Index="4" State="false"
+        />
+		<Setting
+            Id="Item_FlamingVessel_2" Label="Flaming Vessel (2)"
+            ToolTip="Getting your second Flaming Vessel."
+            Var="hit_bar_max" Value="16" State="false"
+        />
+		<Setting
+            Id="Item_FlamingVessel_3" Label="Flaming Vessel (3)"
+            ToolTip="Getting your third Flaming Vessel."
+            Var="hit_bar_max" Value="24" State="false"
+        />
+		<Setting
+            Id="Item_ElevatorParts_1" Label="Elevator Part (1)"
+            ToolTip="Getting your first elevator parts in 'The Drains'."
+            Var="elevator_parts" Value="1" State="false"
+        />
+        <Setting
+            Id="Item_ElevatorParts_2" Label="Elevator Part (2)"
+            ToolTip="Getting your second elevator partx in 'The Drains'."
+            Var="elevator_parts" Value="2" State="false"
+        />
+        <Setting
+            Id="Item_ElevatorParts_3" Label="Elevator Part (3)"
+            ToolTip="Getting your third elevator partx in 'The Drains'."
+            Var="elevator_parts" Value="3" State="false"
+        />
+		<Setting
+            Id="Item_Pearl_1" Label="Door Pearl (1)"
+            ToolTip="Getting your first pearl in 'The Docks'."
+            Var="fish_gate" Value="1" State="false"
+        />
+        <Setting
+            Id="Item_Pearl_2" Label="Door Pearl (2)"
+            ToolTip="Getting your second pearl in 'The Docks'."
+            Var="fish_gate" Value="2" State="false"
+        />
+        <Setting
+            Id="Item_Pearl_3" Label="Door Pearl (3)"
+            ToolTip="Getting your third pearl in 'The Docks'."
+            Var="fish_gate" Value="3" State="false"
+        />
+        <Setting
+            Id="Item_FightIncrease_1" Label="Flight Time Increase (1)"
+            ToolTip="Getting yur first Flight Time Increase in 'Lookout Tower'."
+            Var="fly_time" Value="120" State="false"
+        />
+        <Setting
+            Id="Item_FlightIncrease_2" Label="Flight Time Increase (2)"
+            ToolTip="Getting your second Flight Time Increase in 'Lookout Tower'."
+            Var="fly_time" Value="180" State="false"
+        />
+        <Setting
+            Id="Item_FlightIncrease_3" Label="Flight Time Increase (3)"
+            ToolTip="Getting your third Flight Time Increase in 'Lookout Tower'."
+            Var="fly_time" Value="240" State="false"
+        />
+		<Setting
+            Id="Item_Discount" Label="Discount"
+            ToolTip="Getting the Discount item for the shop."
+            Flag="discount" State="false"
+        />
+	</Setting>
+    <Setting Id="LooterQuest" Label="Stitching Back Looter" State="false" ToolTip="Split upon progressing on stitching back Looter.">
+		<Setting
+            Id="LooterQuest_Start" Label="Getting the Golden Gate Key"
+            ToolTip="Getting the Golden Gate Key."
+            Flag="find_looter_start" State="false"
+        />
+        <Setting
+            Id="LooterQuest_TheBog_GoldenGate" Label="The Bog (Golden Gate)"
+            ToolTip="Opening the golden gate leading to the part in 'The Bog'."
+            Flag="AB_25-576-640" State="false"
+        />
+		<Setting
+            Id="LooterQuest_TheBog_Parts" Label="The Bog (Looter's parts)"
+            ToolTip="Getting the Looter's parts in 'The Bog'."
+            Var="looter_parts" Index="0" State="true"
+        />
+        <Setting
+            Id="LooterQuest_DessicatedCastle_GoldenGate" Label="Dessicated Castle (Golden Gate)"
+            ToolTip="Opening the golden gate leading to the part in 'Dessicated Castle'."
+            Flag="AC_18-339-1633" State="false"
+        />
+        <Setting
+            Id="LooterQuest_DessicatedCastle_Parts" Label="Dessicated Castle (Looter's parts)"
+            ToolTip="Getting the Looter's parts in 'Dessicated Castle'."
+            Var="looter_parts" Index="1" State="true"
+        />
+        <Setting
+            Id="LooterQuest_GravenValley_GoldenGate" Label="GravenValley (Golden Gate)"
+            ToolTip="Opening the golden gate leading to the part in 'GravenValley'."
+            Flag="AD_09-473-3948" State="false"
+        />
+        <Setting
+            Id="LooterQuest_GravenValley_Parts" Label="GravenValley (Looter's parts)"
+            ToolTip="Getting the Looter's parts in 'GravenValley'."
+            Var="looter_parts" Index="2" State="true"
+        />
+        <Setting
+            Id="LooterQuest_TheDrains_GoldenGate" Label="The Drains (Golden Gate)"
+            ToolTip="Opening the golden gate leading to the part in 'The Drains'."
+            Flag="AP_21-4064-3008" State="false"
+        />
+        <Setting
+            Id="LooterQuest_TheDrains_Parts" Label="The Drains (Looter's parts)"
+            ToolTip="Getting the Looter's parts in 'The Drains'."
+            Var="looter_parts" Index="3" State="true"
+        />
+	</Setting>
+    <Setting Id="Events" Label="Events (misc)" State="false" ToolTip="Split upon triggering misc events.">
+		<Setting
+            Id="Event_CabinFood" Label="Getting the berries"
+            ToolTip="Getting the berries in the 'Hunter's Cabin'."
+            Flag="cabin_food" State="false"
+        />
+		<Setting
+            Id="Event_WakeUpEscapeHunter" Label="Regain consciouness after escaping the Hunter"
+            ToolTip="Regaining consciouness after escaping the Hunter."
+            Flag="col_scene" State="false"
+        />
+		<Setting
+            Id="Event_MeetIlda" Label="Meet Ilda for the first time"
+            ToolTip="Meeting Ilda for the first time."
+            Flag="first_mouse" State="false"
+        />
+		<Setting
+            Id="Event_CampfireIlda" Label="Campfire at night with Ilda"
+            ToolTip="Camping at night with Ilda."
+            Flag="second_mouse" State="false"
+        />
+		<Setting
+            Id="Event_TalkFrogDrain" Label="Talk to Willow (The Frog)"
+            ToolTip="Talking to Willow in 'The Drains'."
+            Flag="talk_frog_drain" State="false"
+        />
+		<Setting
+            Id="Event_FreeTheFrogs" Label="Free the Frogs"
+            ToolTip="Freeing the kids frogs."
+            Flag="frog_leave" State="false"
+        />
+		<Setting
+            Id="Event_VisitSpa" Label="Visit Willow's Spa"
+            ToolTip="Visiting The Spa."
+            Flag="visit_spa" State="false"
+        />
+		<Setting
+            Id="Event_WitchBurningAnnouncement" Label="Watch the Witchburning announcement"
+            ToolTip="Watching the Witchburning announcement."
+            Flag="first_announce_witch" State="false"
+        />
+		<Setting
+            Id="Event_TalkToWitches" Label="Talk to the witches (Egbert and Lida)"
+            ToolTip="Talking with Egbert (the GOAT) and Lida."
+            Flag="talk_to_witches" State="false"
+        />
+		<Setting
+            Id="Event_BuyWitchTicket" Label="Buy a ticket to the Witchburning show"
+            ToolTip="Getting a ticket to the Witchburning."
+            Flag="witch_ticket" State="false"
+        />
+		<Setting
+            Id="Event_CampfireLooter" Label="Campfire at night with Looter"
+            ToolTip="Camping at night with Looter."
+            Flag="looter_campfire" State="false"
+        />
+		<Setting
+            Id="Event_EarringCutscene" Label="Escaping The Queen in Dessicated Castle (Beginning)"
+            ToolTip="Starting the escape sequence in 'Dessicated Castle'."
+            Flag="earring_cs" State="false"
+        />
+		<Setting
+            Id="Event_LooterCaught" Label="Escaping The Quen in Dessicated Castle (Ending)"
+            ToolTip="Ending the escape sequence in 'Dessicated Castle."
+            Flag="queen_caught" State="false"
+        />
+		<Setting
+            Id="Event_BuyHat" Label="Buying a Hat"
+            ToolTip="Buying a hat and looking amazing."
+            Flag="bought_hat" State="false"
+        />
+		<Setting
+            Id="Event_TalkDollmakerAgain" Label="Talk to the Dollmaker (2nd time)"
+            ToolTip="Talking to the Dollmaker for the second time."
+            Flag="AU_12-4512-4096" State="false"
+        />
+		<Setting
+            Id="Event_IldasSiblings1" Label="Ilda's Siblings (1)"
+            ToolTip="Saving the first pair of Ilda's Siblings."
+            Flag="mouses_saved" Value="1" State="false"
+        />
+        <Setting
+            Id="Event_IldasSiblings2" Label="Ilda's Siblings (2)"
+            ToolTip="Saving the second pair of Ilda's Siblings."
+            Flag="mouses_saved" Value="2" State="false"
+        />
+        <Setting
+            Id="Event_IldasSiblings3" Label="Ilda's Siblings (3)"
+            ToolTip="Saving the third pair of Ilda's Siblings."
+            Flag="mouses_saved" Value="3" State="false"
+        />
+    </Setting>
+	<Setting Id="Trinkets" Label="Trinkets" State="false" ToolTip="Split upon getting a Trinket.">
+		<Setting
+            Id="Trinket_BirdShapedButton" Label="Bird-Shaped Button"
+            ToolTip="Getting the 'Bird-Shaped Button' trinket."
+            Var="upgrade_list_binary" Index="2" State="true"
+        />
+		<Setting
+            Id="Trinket_BlueBow" Label="Blue Bow"
+            ToolTip="Getting the 'Blue Bow' trinket."
+            Var="upgrade_list_binary" Index="30" State="true"
+        />
+		<Setting
+            Id="Trinket_BottleCap" Label="Bottle Cap"
+            ToolTip="Getting the 'Bottle Cap' trinket."
+            Var="upgrade_list_binary" Index="20" State="true"
+        />
+		<Setting
+            Id="Trinket_BrokenBell" Label="Broken Bell"
+            ToolTip="Getting the 'Broken Bell' trinket."
+            Var="upgrade_list_binary" Index="17" State="true"
+        />
+		<Setting
+            Id="Trinket_BundleOfHair" Label="Bundle of Hair"
+            ToolTip="Getting the 'Bundle of Hair' trinket."
+            Var="upgrade_list_binary" Index="19" State="true"
+        />
+		<Setting
+            Id="Trinket_BurntShoelaces" Label="Burnt Shoelaces"
+            ToolTip="Getting the 'Burnt Shoelaces' trinket."
+            Var="upgrade_list_binary" Index="31" State="true"
+        />
+		<Setting
+            Id="Trinket_CrackedMarble" Label="Cracked Marble"
+            ToolTip="Getting the 'Cracked Marble' trinket."
+            Var="upgrade_list_binary" Index="15" State="true"
+        />
+		<Setting
+            Id="Trinket_DollsHead" Label="Doll's Head"
+            ToolTip="Getting the 'Doll's Head' trinket."
+            Var="upgrade_list_binary" Index="14" State="true"
+        />
+		<Setting
+            Id="Trinket_EmberVial" Label="Ember Vial"
+            ToolTip="Getting the 'Ember Vial' trinket."
+            Var="upgrade_list_binary" Index="25" State="true"
+        />
+		<Setting
+            Id="Trinket_FishHook" Label="Fish Hook"
+            ToolTip="Getting the Fish Hook trinket."
+            Var="upgrade_list_binary" Index="8" State="true"
+        />
+		<Setting
+            Id="Trinket_GlassEye" Label="Glass Eye"
+            ToolTip="Getting the 'Glass Eye' trinket."
+            Var="upgrade_list_binary" Index="21" State="true"
+        />
+		<Setting
+            Id="Trinket_GlassShard" Label="Glass Shard"
+            ToolTip="Getting the Glass Shard trinket."
+            Var="upgrade_list_binary" Index="9" State="true"
+        />
+		<Setting
+            Id="Trinket_GoldenNeedle" Label="Golden Needle"
+            ToolTip="Getting the 'Golden Needle' trinket."
+            Var="upgrade_list_binary" Index="27" State="true"
+        />
+		<Setting
+            Id="Trinket_HairPin" Label="Hair Pin"
+            ToolTip="Getting the Hair Pin trinket."
+            Var="upgrade_list_binary" Index="29" State="true"
+        />
+		<Setting
+            Id="Trinket_HuntersLocket" Label="Hunter's Locket"
+            ToolTip="Getting the Hunter's Locket trinket."
+            Var="upgrade_list_binary" Index="3" State="true"
+        />
+		<Setting
+            Id="Trinket_InsectWing" Label="Insect Wing"
+            ToolTip="Getting the 'Insect Wing' trinket."
+            Var="upgrade_list_binary" Index="28" State="true"
+        />
+		<Setting
+            Id="Trinket_MeltedCandle" Label="Melted Candle"
+            ToolTip="Getting the 'Melted Candle' trinket."
+            Var="upgrade_list_binary" Index="24" State="true"
+        />
+		<Setting
+            Id="Trinket_MolarTooth" Label="Molar Tooth"
+            ToolTip="Getting the Molar Tooth trinket."
+            Var="upgrade_list_binary" Index="7" State="true"
+        />
+		<Setting
+            Id="Trinket_NailsWithTwine" Label="Nails with Twine"
+            ToolTip="Getting the Nails with Twine trinket."
+            Var="upgrade_list_binary" Index="5" State="true"
+        />
+		<Setting
+            Id="Trinket_PaperClipWithString" Label="Paper Clip with String"
+            ToolTip="Getting the Paper Clip with String trinket."
+            Var="upgrade_list_binary" Index="11" State="true"
+        />
+		<Setting
+            Id="Trinket_PearlJewelry" Label="Pearl Jewelry"
+            ToolTip="Getting the Pearl Jewelry trinket."
+            Var="upgrade_list_binary" Index="10" State="true"
+        />
+		<Setting
+            Id="Trinket_PostageStamp" Label="Postage Stamp"
+            ToolTip="Getting the Postage Stamp trinket."
+            Var="upgrade_list_binary" Index="13" State="true"
+        />
+		<Setting
+            Id="Trinket_RustedCompass" Label="Rusted Compass"
+            ToolTip="Getting the 'Rusted Compass' trinket."
+            Var="upgrade_list_binary" Index="26" State="true"
+        />
+		<Setting
+            Id="Trinket_RustedThimble" Label="Rusted Thimble"
+            ToolTip="Getting the 'Rusted Thimble' trinket."
+            Var="upgrade_list_binary" Index="18" State="true"
+        />
+		<Setting
+            Id="Trinket_RustyFork" Label="Rusty Fork"
+            ToolTip="Getting the Rusty Fork trinket."
+            Var="upgrade_list_binary" Index="4" State="true"
+        />
+		<Setting
+            Id="Trinket_ScrapOfFabric" Label="Scrap of Fabric"
+            ToolTip="Getting the Scrap of Fabric trinket."
+            Var="upgrade_list_binary" Index="6" State="true"
+        />
+		<Setting
+            Id="Trinket_SilverRing" Label="Silver Ring"
+            ToolTip="Getting the 'Silver Ring' trinket."
+            Var="upgrade_list_binary" Index="16" State="true"
+        />
+		<Setting
+            Id="Trinket_SilverSpoon" Label="Silver Spoon"
+            ToolTip="Getting the 'Silver Spoon' trinket."
+            Var="upgrade_list_binary" Index="23" State="true"
+        />
+		<Setting
+            Id="Trinket_SkullKeychain" Label="Skull Keychain"
+            ToolTip="Getting the 'Skull Keychain' trinket."
+            Var="upgrade_list_binary" Index="0" State="true"
+        />
+		<Setting
+            Id="Trinket_SpidersWeb" Label="Spider's Web"
+            ToolTip="Getting the 'Spider's Web' trinket."
+            Var="upgrade_list_binary" Index="22" State="true"
+        />
+		<Setting
+            Id="Trinket_TinyWitchSculpture" Label="Tiny Witch Sculpture"
+            ToolTip="Getting the 'Tiny Witch Sculpture' trinket."
+            Var="upgrade_list_binary" Index="1" State="true"
+        />
+		<Setting
+            Id="Trinket_WeatheredCoin" Label="Weathered Coin"
+            ToolTip="Getting the Weathered Coin trinket."
+            Var="upgrade_list_binary" Index="12" State="true"
+        />
+    </Setting>
+    <Setting Id="Pages" Label="Pages" State="false" ToolTip="Split upon getting pages for a story.">
+        <Setting
+            Id="Pages_TheWitchBargain_All" Label="The Witch's Bargain (All pages)"
+            ToolTip="Getting all 9 pages of 'The Witch's Bargain'."
+            Var="story_pages" Index="1" Value="9" State="false"
+        />
+        <Setting Id="Pages_TheWitchBargain_Individual" Label="The Witch's Bargain (Individual Pages)" State="true" Tooltip="Split upon getting a page for 'The Witch Bargain'">
+            <Setting
+                Id="Page_TheWitchBargain_AC06" Label="Dessicated Castle (1) (AC_06)"
+                ToolTip="Get the page near the entrance, at the appex of the area."
+                Flag="AC_06-3065-1620" State="true"
+            />
+            <Setting
+                Id="Page_TheWitchBargain_AC12" Label="Dessicated Castle (2) (AC_12)"
+                ToolTip="Get the page in the room atop the tent, near the chase with The Queen."
+                Flag="AC_12-1853-1039" State="true"
+            />
+            <Setting
+                Id="Page_TheWitchBargain_AC32" Label="Dessicated Castle (3) (AC_32)"
+                ToolTip="Get the page after the chase with The Queen."
+                Flag="AC_32-4706-471" State="true"
+            />
+            <Setting
+                Id="Page_TheWitchBargain_AD10" Label="GravenValley (AD_10)"
+                ToolTip="Get the page when sliding after enabling the platform with the bell."
+                Flag="AD_10-3355-2400" State="true"
+            />
+            <Setting
+                Id="Page_TheWitchBargain_AH03" Label="Hunter's Cabin (AH_03)"
+                ToolTip="Get the page on top of the room with all the cages."
+                Flag="AH_03-4909-524" State="true"
+            />
+            <Setting
+                Id="Page_TheWitchBargain_AL16" Label="Midnight Drench (1) (AL_16)"
+                ToolTip="Get the page on the room of the left of the Inn's entrance."
+                Flag="AL_16-4992-1888" State="true"
+            />
+            <Setting
+                Id="Page_TheWitchBargain_AL24" Label="Midnight Drench (2) (AL_24)"
+                ToolTip="Get the page in top right area after the 1st tent."
+                Flag="AL_16-4992-1888" State="true"
+            />
+            <Setting
+                Id="Page_TheWitchBargain_AN08" Label="Night Garden (AN_08)"
+                ToolTip="Get the page by sliding down in the secret area at the end of the rising platform's room."
+                Flag="AN_08-3552-2560" State="true"
+            />
+            <Setting
+                Id="Page_TheWitchBargain_AQ06" Label="Queen's Castle (AQ_06)"
+                ToolTip="Get the page on the right path of the tent near Ilda and her siblings."
+                Flag="AQ_06-898-1810" State="true"
+            />
+        </Setting>
+		<Setting
+            Id="Pages_TheDollmaker_All" Label="The Dollmaker (All pages)"
+            ToolTip="Getting all 8 pages of 'The Dollmaker''."
+            Var="story_pages" Index="2" Value="8" State="false"
+        />
+        <Setting Id="Pages_TheDollmaker_Individual" Label="The Dollmaker (Individual Pages)" State="true" Tooltip="Split upon getting a page for 'The Dollmaker'">
+			<Setting
+                Id="Page_TheDollmaker_AF34" Label="Autumn Forest (AF_34)"
+                ToolTip="Get the page after getting the Feather."
+                Flag="AF_34-3456-640" State="true"
+            />
+			 <Setting
+                Id="Page_TheDollmaker_AT11" Label="Burial Vault (1) (AT_11)"
+                ToolTip="Get the page hidden with a slide in the side crushers room."
+                Flag="AT_11-2414-3713" State="true"
+            />
+            <Setting
+                Id="Page_TheDollmaker_AT41" Label="Burial Vault (2) (AT_41)"
+                ToolTip="Get the page in the hidden passage between 'Burial Vault' and 'Dollmaker's House'."
+                Flag="AT_41-3776-2368" State="true"
+            />
+			<Setting
+                Id="Page_TheDollmaker_AU16" Label="Dollmaker's Hourse (1) (AU_16)"
+                ToolTip="Get the page in the challenge room on top of the tent before the boss."
+                Flag="AU_16-703-2198" State="true"
+            />
+            <Setting
+                Id="Page_TheDollmaker_AU20" Label="Dollmaker's Hourse (2) (AU_20)"
+                ToolTip="Get the page at the entrance of the boss' room."
+                Flag="AU_20-1060-652" State="true"
+            />
+			<Setting
+                Id="Page_TheDollmaker_AH02" Label="Hunter's Cabin (AH_02)"
+                ToolTip="Get the page hidden on top of the traps after meeting Looter."
+                Flag="AH_02-3636-2478" State="true"
+            />
+            <Setting
+                Id="Page_TheDollmaker_AB11" Label="The Bog (1) (AB_11)"
+                ToolTip="Get the page taking the top path before meeting Ilda."
+                Flag="AB_11-2368-864" State="true"
+            />
+            <Setting
+                Id="Page_TheDollmaker_AB12" Label="The Bog (2) (AB_12)"
+                ToolTip="Get the page with Wall Sling near the tent after meeting Ilda."
+                Flag="AB_12-3712-1632" State="true"
+            />
+        </Setting>
+		<Setting
+            Id="Pages_TheLookoutTower_All" Label="The Lookout Tower (All Pages)"
+            ToolTip="Getting all 6 pages of 'The Lookout Tower'."
+            Var="story_pages" Index="3" Value="6" State="false"
+        />
+        <Setting Id="Pages_TheLookoutTower_Individual" Label="The Lookout Tower (Individual Pages)" State="true" Tooltip="Split upon getting a page for 'The Lookout Tower'">
+            <Setting
+                Id="Page_TheLookoutTower_AD30" Label="GravenValley (AD_30)"
+                ToolTip="Get the page on the right after buying your ticket to the witch burning."
+                Flag="AD_30-7008-864" State="true"
+            />
+			<Setting
+                Id="Page_TheLookoutTower_AN11" Label="Night Garden (AN_11)"
+                ToolTip="Get the page between the spirit's arena and the trinket 'Bundle of Hair'."
+                Flag="AN_11-5464-658" State="true"
+            />
+            <Setting
+                Id="Page_TheLookoutTower_AE15" Label="The Deep (AE_15)"
+                ToolTip="Get the page on the right path."
+                Flag="AE_15-3072-768" State="true"
+            />
+            <Setting
+                Id="Page_TheLookoutTower_AG10" Label="The Lookout Tower (1) (AG_10)"
+                ToolTip="Get the page on the top of the trap room on top of the first tent."
+                Flag="AG_10-1632-480" State="true"
+            />
+            <Setting
+                Id="Page_TheLookoutTower_AG13" Label="The Lookout Tower (2) (AG_13)"
+                ToolTip="Get the page on the room that is on the right of the left flight increase."
+                Flag="AG_13-1056-704" State="true"
+            />
+            <Setting
+                Id="Page_TheLookoutTower_rWell3" Label="Well (r_Well3)"
+                ToolTip="Get the page before 'The Drains'."
+                Flag="r_Well3-4603-987" State="true"
+            />
+        </Setting>
+    </Setting>
+	<Setting Id="Spirits" Label="Spirits" State="false" ToolTip="Split upon getting a spirit (bird or fragment).">
+        <Setting
+            Id="Spirits_Birds_All" Label="All Birds Spirits"
+            ToolTip="Getting all 20 birds spirits."
+            Var="spirits_found" Value="20" State="false"
+        />
+        <Setting Id="Spirits_Birds" Label="Birds' Spirits" State="true" Tooltip="Split upon breaking a Birds' stone.">
+            <Setting
+                Id="Spirit_Bird_AF13" Label="Autumn Forest (1) (AF_13)"
+                ToolTip="Getting the spirit after finishing the Time Trial."
+                Flag="AF_13-3933-1744" State="true"
+            />
+            <Setting
+                Id="Spirit_Bird_AF22" Label="Autumn Forest (2) (AF_22)"
+                ToolTip="Getting the spirit on your way to King after the second tent (and buying a hat)."
+                Flag="AF_22-1536-992" State="true"
+            />
+			<Setting
+                Id="Spirit_Bird_AT10" Label="Burial Vault (1) (AT_10)"
+                ToolTip="Getting the spirit after climbing back up from going down after the first arena."
+                Flag="AT_10-2368-1174" State="true"
+            />
+            <Setting
+                Id="Spirit_Bird_AT19" Label="Burial Vault (2) (AT_19)"
+                ToolTip="Getting the spirit on the top left path after the first tent."
+                Flag="AT_19-5074-595" State="true"
+            />
+			<Setting
+                Id="Spirit_Bird_AC07" Label="Dessicated Castle (AC_07)"
+                ToolTip="Getting the spirit hidden in the wall at the beginning of the area."
+                Flag="AC_07-3062-930" State="true"
+            />
+			 <Setting
+                Id="Spirit_Bird_AU04" Label="Dollmaker's House (AU_04)"
+                ToolTip="Getting the spirit on top of the first tent."
+                Flag="AU_04-3316-1364" State="true"
+            />
+			<Setting
+                Id="Spirit_Bird_AD12" Label="GravenValley (AD_12)"
+                ToolTip="Getting the spirit in the top left of the room before talking to the witches."
+                Flag="AD_12-1216-1760" State="true"
+            />
+			<Setting
+                Id="Spirit_Bird_AH15" Label="Hunter's Cabin (AH_15)"
+                ToolTip="Getting the spirit after finishing the Time Trial."
+                Flag="AH_15-565-2349" State="true"
+            />
+			<Setting
+                Id="Spirit_Bird_AG05" Label="Lookout Tower (1) (AG_05)"
+                ToolTip="Getting the spirit on the down right from the tent near meeting the boy for the first time."
+                Flag="AG_05-1897-817" State="true"
+            />
+            <Setting
+                Id="Spirit_Bird_AG28" Label="Lookout Tower (2) (AG_28)"
+                ToolTip="Getting the spirit on your way to 'Starsinger'."
+                Flag="AG_28-4231-815" State="true"
+            />
+			<Setting
+                Id="Spirit_Bird_AL04" Label="Midnight Drench (1) (AL_04)"
+                ToolTip="Getting the spirit on your way to 'Burial Vault' after 'The Drains'."
+                Flag="AL_04-3937-2332" State="true"
+            />
+            <Setting
+                Id="Spirit_Bird_AL26" Label="Midnight Drench (AL_26)"
+                ToolTip="Getting the spirit after finishing the Time Trial."
+                Flag="AL_26-4312-1942" State="true"
+            />
+			<Setting
+                Id="Spirit_Bird_AN12" Label="Night Garden (1) (AN_12)"
+                ToolTip="Getting the spirit after the non mandatory arena."
+                Flag="AN_12-6821-4055" State="true"
+            />
+            <Setting
+                Id="Spirit_Bird_AN14" Label="Night Garden (2) (AN_14)"
+                ToolTip="Getting the spirit on the left of the tent before 'Groundskeeper'."
+                Flag="AN_14-2176-1948" State="true"
+            />
+            <Setting
+                Id="Spirit_Bird_AN40" Label="Night Garden (3) (AN_40)"
+                ToolTip="Getting the spirit on top of the entrance of the 'Well'."
+                Flag="AN_40-3168-1184" State="true"
+            />
+			<Setting
+                Id="Spirit_Bird_AB26" Label="The Bog (1) (AB_26)"
+                ToolTip="Getting the spirit after the arena near the 7 Feathers' door."
+                Flag="AB_26-4510-2334" State="true"
+            />
+            <Setting
+                Id="Spirit_Bird_AB31" Label="The Bog (2) (AB_31)"
+                ToolTip="Getting the spirit after finishing the Time Trial."
+                Flag="AB_31-1236-1746" State="true"
+            />
+            <Setting
+                Id="Spirit_Bird_AK11" Label="The Docks (1) (AK_11)"
+                ToolTip="Getting the spirit in the middle of the area, in a hidden 'U'."
+                Flag="AK_11-2580-2532" State="true"
+            />
+            <Setting
+                Id="Spirit_Bird_AK25" Label="The Docks (2) (AK_25)"
+                ToolTip="Getting the spirit on top the tent in front of the Pearl's door."
+                Flag="AK_25-1143-995" State="true"
+            />
+            <Setting
+                Id="Spirit_Bird_AP08" Label="The Drains (AP_08)"
+                ToolTip="Getting the spirit in the big Wind Ride room just after the first tent."
+                Flag="AP_08-431-639" State="true"
+            />
+        </Setting>
+        <Setting Id="Spirit_Fragments" Label="Spirit Fragments" State="true" ToolTip="Split upon getting a spirit fragment.">
+            <Setting
+                Id="Spirit_Fragment_AutumnForest" Label="Autumn Forest"
+                ToolTip="Split upon getting the Spirit Fragment in Autumn Forest."
+                Flag="shard_fall" State="true"
+            />
+            <Setting
+                Id="Spirit_Fragment_DessicatedCastle" Label="Dessicated Castle"
+                ToolTip="Split upon getting the Spirit Fragment in Dessicated Castle."
+                Flag="shard_castle" State="true"
+            />
+            <Setting
+                Id="Spirit_Fragment_DollmakersHouse" Label="Dollmaker's House"
+                ToolTip="Split upon getting the Spirit Fragment in Dollmaker's House."
+                Flag="shard_dh" State="true"
+            />
+            <Setting
+                Id="Spirit_Fragment_NightGarden" Label="Night Garden"
+                ToolTip="Split upon getting the Spirit Fragment in Night Garden."
+                Flag="shard_garden" State="true"
+            />
+            <Setting
+                Id="Spirit_Fragment_TheDocks" Label="The Docks"
+                ToolTip="Split upon getting the Spirit Fragment in The Docks."
+                Flag="dock_frag" State="true"
+            />
+	    </Setting>
+        <Setting
+            Id="Spirit_FinalFlock" Label="True Ending (Reunite the Flock)"
+            ToolTip="Triggering the True Ending by restoring the Good Witch and all the birds."
+            Flag="final_flock" State="true"
+        />
+	</Setting>
+	<Setting Id="Tokens" Label="Upgrade Tokens" State="false" ToolTip="Split upon getting an Upgrade Token.">
+		<Setting
+			Id="Token_AF11" Label="Autumn Forest (1) (AF_11)"
+			ToolTip="Getting the token on the left of the arena (combat locked door)."
+			Flag="AF_11-2976-1056" State="true"
+		/>
+		<Setting
+			Id="Token_AF30" Label="Autumn Forest (2) (AF_11)"
+			ToolTip="Getting the token by beating the Time Trial."
+			Flag="AF_30-2016-672" State="true"
+		/>
+		<Setting
+			Id="Token_AT09" Label="Burial Vault (1) (AT_09)"
+			ToolTip="Getting the token on the right of the Bird Spirit with the spikes."
+			Flag="AT_09-640-3744" State="true"
+		/>
+		<Setting
+			Id="Token_AT16" Label="Burial Vault (2) (AT_16)"
+			ToolTip="Getting the token in the room right of the boss' tent."
+			Flag="AT_16-4544-864" State="true"
+		/>
+		<Setting
+			Id="Token_AT40" Label="Burial Vault (3) (AT_40)"
+			ToolTip="Getting the token behind a breakable wall under the breakable tomb."
+			Flag="AT_40-1148-788" State="true"
+		/>
+		<Setting
+			Id="Token_AC19" Label="Dessicated Castle (1) (AC_19)"
+			ToolTip="Getting the token on the top right of the tent near 'Hover'."
+			Flag="AC_19-3552-672" State="true"
+		/>
+		<Setting
+			Id="Token_AC41" Label="Dessicated Castle (2) (AC_41)"
+			ToolTip="Getting the token on the daughter's shrine, up left from the tent near 'Hover'."
+			Flag="AC_41-1344-2336" State="true"
+		/>
+		<Setting
+			Id="Token_AU12" Label="Dollmaker's House (1) (AU_12)"
+			ToolTip="Getting the token up of the second talk with the master."
+			Flag="AU_12-3360-928" State="true"
+		/>
+		<Setting
+			Id="Token_AU15" Label="Dollmaker's House (2) (AU_15)"
+			ToolTip="Getting the token by beating the Time Trial."
+			Flag="AU_15-4256-1600" State="true"
+		/>
+		<Setting
+			Id="Token_AD01" Label="GravenValley (1) (AD_01)"
+			ToolTip="Getting the token on the right of entering the area from 'Hunter's Cabin'."
+			Flag="AD_01-2016-672" State="true"
+		/>
+		<Setting
+			Id="Token_AD19" Label="GravenValley (2) (AD_19)"
+			ToolTip="Getting the token in the room with the platform going up and down on top of the entrance."
+			Flag="AD_19-1472-2400" State="true"
+		/>
+		<Setting
+			Id="Token_AD28" Label="GravenValley (3) (AD_28)"
+			ToolTip="Getting the token on the way when going to buy a ticket (use the bell)."
+			Flag="AD_28-1344-320" State="true"
+		/>
+		<Setting
+			Id="Token_AH13" Label="Hunter's Cabin (1) (AH_13)"
+			ToolTip="Getting the token in the room before the tent on top (to Autumn Forest)."
+			Flag="AH_13-2129-245" State="true"
+		/>
+		<Setting
+			Id="Token_AH23" Label="Hunter's Cabin (2) (AH_23)"
+			ToolTip="Getting the token on the bottom path to 'GravenValley'."
+			Flag="AH_23-1088-480" State="true"
+		/>
+		<Setting
+			Id="Token_AG17" Label="Lookout Tower (1) (AG_17)"
+			ToolTip="Getting the token in same room as the left 'Flight Increase'."
+			Flag="AG_17-1248-2080" State="true"
+		/>
+		<Setting
+			Id="Token_AG35" Label="Lookout Tower (2) (AG_35)"
+			ToolTip="Getting the token on the up left of the two bubbles when going to Starsinger."
+			Flag="AG_35-1056-1440" State="true"
+		/>
+		<Setting
+			Id="Token_AL23" Label="Midnight Drench (AL_23)"
+			ToolTip="Getting the token in the room up of the boss' tent, after the bubble puzzle."
+			Flag="AL_23-6440-279" State="true"
+		/>
+		<Setting
+			Id="Token_AN50" Label="Night Garden (AN_50)"
+			ToolTip="Getting the token when visiting the spa."
+			Flag="AN_50-2884-673" State="true"
+		/>
+		<Setting
+			Id="Token_AQ24" Label="Queen's Castle (AQ_24)"
+			ToolTip="Getting the token on the room up of the tent in front of Ilda and her siblings."
+			Flag="AQ_24-2400-2592" State="true"
+		/>
+		<Setting
+			Id="Token_AB14" Label="The Bog (1) (AB_14)"
+			ToolTip="Getting the token by doing a down attack on the bubbles."
+			Flag="AB_14-960-3200" State="true"
+		/>
+		<Setting
+			Id="Token_AB21" Label="The Bog (2) (AB_21)"
+			ToolTip="Getting the token in the left's room from the boss' tent."
+			Flag="AB_21-1056-832" State="true"
+		/>
+		<Setting
+			Id="Token_AK12" Label="The Docks (1) (AK_12)"
+			ToolTip="Getting the token in the 'U' in the middle of the area."
+			Flag="AK_12-3936-1472" State="true"
+		/>
+		<Setting
+			Id="Token_AK18" Label="The Docks (2) (AK_18)"
+			ToolTip="Getting the token in the bubble room near Looter's sister."
+			Flag="AK_18-2848-704" State="true"
+		/>
+		<Setting
+			Id="Token_AP41" Label="The Drains (AP_41)"
+			ToolTip="Getting the token on the right down zone, after the bowl."
+			Flag="AP_41-7000-1433" State="true"
+		/>
+		<Setting
+			Id="Token_AX20" Label="Webdrench Inn (1) (AX_20)"
+			ToolTip="Getting the token in the room right of the second talk with the owner."
+			Flag="AW_20-1536-1088" State="true"
+		/>
+		<Setting
+			Id="Token_AW31" Label="Webdrench Inn (2) (AW_31)"
+			ToolTip="Getting the token on the left of the second tent."
+			Flag="AW_31-672-1216" State="true"
+		/>
+		<Setting
+			Id="Token_rInsideTent" Label="Well (r_Inside_Tent)"
+			ToolTip="Getting the token in the tent after freeing the frogs."
+			Flag="r_inside_tent-2213-2176" State="true"
+		/>
+	</Setting>
+	<Setting Id="Slots" Label="Trinket Slots" State="false" ToolTip="Split upon getting a Trinket Slot.">
+		<Setting
+			Id="Slot_AF02" Label="Autumn Forest (1) (AF_02)"
+			ToolTip="Getting the trinket slot in room 'AF_02'."
+			Flag="AF_02-672-640" State="true"
+		/>
+		<Setting
+			Id="Slot_AF04" Label="Autumn Forest (2) (AF_04)"
+			ToolTip="Getting the trinket slot in room 'AF_04'."
+			Flag="AF_04-2208-640" State="true"
+		/>
+		<Setting
+			Id="Slot_AF08" Label="Autumn Forest (3) (AF_08)"
+			ToolTip="Getting the trinket slot in room 'AF_08'."
+			Flag="AF_08-544-1024" State="true"
+		/>
+		<Setting
+			Id="Slot_AF24" Label="Autumn Forest (4) (AF_24)"
+			ToolTip="Getting the trinket slot in room 'AF_24'."
+			Flag="AF_24-2528-448" State="true"
+		/>
+		<Setting
+			Id="Slot_AF32" Label="Autumn Forest (5) (AF_32)"
+			ToolTip="Getting the trinket slot in room 'AF_32'."
+			Flag="AF_32-672-2752" State="true"
+		/>
+		<Setting
+			Id="Slot_AF99" Label="Autumn Forest (6) (AF_99)"
+			ToolTip="Getting the trinket slot in room 'AF_99'."
+			Flag="AF_99-2720-416" State="true"
+		/>
+		<Setting
+			Id="Slot_AT03" Label="Burial Vault (1) (AT_03)"
+			ToolTip="Getting the trinket slot in room 'AT_03'."
+			Flag="AT_03-1568-864" State="true"
+		/>
+		<Setting
+			Id="Slot_AT06" Label="Burial Vault (2) (AT_06)"
+			ToolTip="Getting the trinket slot in room 'AT_06'."
+			Flag="AT_06-4124-2394" State="true"
+		/>
+		<Setting
+			Id="Slot_AT07" Label="Burial Vault (3) (AT_07)"
+			ToolTip="Getting the trinket slot in room 'AT_07'."
+			Flag="AT_07-4704-864" State="true"
+		/>
+		<Setting
+			Id="Slot_AT08" Label="Burial Vault (4) (AT_08)"
+			ToolTip="Getting the trinket slot in room 'AT_08'."
+			Flag="AT_08-3904-1408" State="true"
+		/>
+		<Setting
+			Id="Slot_AT15" Label="Burial Vault (5) (AT_15)"
+			ToolTip="Getting the trinket slot in room 'AT_15'."
+			Flag="AT_15-1984-1984" State="true"
+		/>
+		<Setting
+			Id="Slot_AT18" Label="Burial Vault (6) (AT_18)"
+			ToolTip="Getting the trinket slot in room 'AT_18'."
+			Flag="AT_18-480-640" State="true"
+		/>
+		<Setting
+			Id="Slot_ATInsideTomb" Label="Burial Vault (7) (AT_InsideTomb)"
+			ToolTip="Getting the trinket slot in room 'AT_InsideTomb'."
+			Flag="AT_InsideTomb_after-2784-448" State="true"
+		/>
+		<Setting
+			Id="Slot_AC02" Label="Desiccated Castle (1) (AC_02)"
+			ToolTip="Getting the trinket slot in room 'AC_02'."
+			Flag="AC_02-2784-256" State="true"
+		/>
+		<Setting
+			Id="Slot_AC16" Label="Desiccated Castle (2) (AC_16)"
+			ToolTip="Getting the trinket slot in room 'AC_16'."
+			Flag="AC_16-851-1984" State="true"
+		/>
+		<Setting
+			Id="Slot_AC20" Label="Desiccated Castle (3) (AC_20)"
+			ToolTip="Getting the trinket slot in room 'AC_20'."
+			Flag="AC_20-5376-2112" State="true"
+		/>
+		<Setting
+			Id="Slot_AC22" Label="Desiccated Castle (4) (AC_22)"
+			ToolTip="Getting the trinket slot in room 'AC_22'."
+			Flag="AC_22-4512-1440" State="true"
+		/>
+		<Setting
+			Id="Slot_AU03" Label="Dollmaker's House (1) (AU_03)"
+			ToolTip="Getting the trinket slot in room 'AU_03'."
+			Flag="AU_03-512-576" State="true"
+		/>
+		<Setting
+			Id="Slot_AU18" Label="Dollmaker's House (2) (AU_18)"
+			ToolTip="Getting the trinket slot in room 'AU_18'."
+			Flag="AU_18-4672-1600" State="true"
+		/>
+		<Setting
+			Id="Slot_AU26" Label="Dollmaker's House (3) (AU_26)"
+			ToolTip="Getting the trinket slot in room 'AU_26'."
+			Flag="AU_26-7008-1152" State="true"
+		/>
+		<Setting
+			Id="Slot_AD03" Label="GravenValley (1) (AD_03)"
+			ToolTip="Getting the trinket slot in room 'AD_03'."
+			Flag="AD_03-4128-448" State="true"
+		/>
+		<Setting
+			Id="Slot_AD24" Label="GravenValley (2) (AD_24)"
+			ToolTip="Getting the trinket slot in room 'AD_24'."
+			Flag="AD_24-7040-608" State="true"
+		/>
+		<Setting
+			Id="Slot_AD26" Label="GravenValley (3) (AD_26)"
+			ToolTip="Getting the GravenValley slot in room 'AD_26'."
+			Flag="AD_26-1152-864" State="true"
+		/>
+		<Setting
+			Id="Slot_AD33" Label="GravenValley (4) (AD_33)"
+			ToolTip="Getting the trinket slot in room 'AD_33'."
+			Flag="AD_33-4608-2336" State="true"
+		/>
+		<Setting
+			Id="Slot_AD36" Label="GravenValley (5) (AD_36)"
+			ToolTip="Getting the trinket slot in room 'AD_36'."
+			Flag="AD_36-672-480" State="true"
+		/>
+		<Setting
+			Id="Slot_AH18" Label="Hunter's Cabin (AH_18)"
+			ToolTip="Getting the trinket slot in room 'AH_18'."
+			Flag="AH_18-3104-5090" State="true"
+		/>
+		<Setting
+			Id="Slot_AG22" Label="Lookout Tower (AG_22)"
+			ToolTip="Getting the trinket slot in room 'AG_22'."
+			Flag="AG_22-1728-704" State="true"
+		/>
+		<Setting
+			Id="Slot_AL05" Label="Midnight Drench (1) (AL_05)"
+			ToolTip="Getting the trinket slot in room 'AL_05'."
+			Flag="AL_05-2464-1024" State="true"
+		/>
+		<Setting
+			Id="Slot_AL06" Label="Midnight Drench (2) (AL_06)"
+			ToolTip="Getting the trinket slot in room 'AL_06'."
+			Flag="AL_06-4512-448" State="true"
+		/>
+		<Setting
+			Id="Slot_AL09" Label="Midnight Drench (3) (AL_09)"
+			ToolTip="Getting the trinket slot in room 'AL_09'."
+			Flag="AL_09-2976-2176" State="true"
+		/>
+		<Setting
+			Id="Slot_AL10" Label="Midnight Drench (4) (AL_10)"
+			ToolTip="Getting the trinket slot in room 'AL_10'."
+			Flag="AL_10-3648-1280" State="true"
+		/>
+		<Setting
+			Id="Slot_AL20" Label="Midnight Drench (5) (AL_20)"
+			ToolTip="Getting the trinket slot in room 'AL_20'."
+			Flag="AL_20-5472-832" State="true"
+		/>
+		<Setting
+			Id="Slot_AL21" Label="Midnight Drench (6) (AL_21)"
+			ToolTip="Getting the trinket slot in room 'AL_21'."
+			Flag="AL_21-419-1445" State="true"
+		/>
+		<Setting
+			Id="Slot_AL22" Label="Midnight Drench (7) (AL_22)"
+			ToolTip="Getting the trinket slot in room 'AL_22'."
+			Flag="AL_22-1728-1024" State="true"
+		/>
+		<Setting
+			Id="Slot_AN17" Label="Night Garden (1) (AN_17)"
+			ToolTip="Getting the trinket slot in room 'AN_17'."
+			Flag="AN_17-4576-640" State="true"
+		/>
+		<Setting
+			Id="Slot_AN18" Label="Night Garden (2) (AN_18)"
+			ToolTip="Getting the trinket slot in room 'AN_18'."
+			Flag="AN_18-5440-1024" State="true"
+		/>
+		<Setting
+			Id="Slot_AN20" Label="Night Garden (3) (AN_20)"
+			ToolTip="Getting the trinket slot in room 'AN_20'."
+			Flag="AN_20-4768-640" State="true"
+		/>
+		<Setting
+			Id="Slot_AN22" Label="Night Garden (4) (AN_22)"
+			ToolTip="Getting the trinket slot in room 'AN_22'."
+			Flag="AN_22-610-1790" State="true"
+		/>
+		<Setting
+			Id="Slot_AN27" Label="Night Garden (5) (AN_27)"
+			ToolTip="Getting the trinket slot in room 'AN_27'."
+			Flag="AN_27-2688-672" State="true"
+		/>
+		<Setting
+			Id="Slot_AN28" Label="Night Garden (6) (AN_28)"
+			ToolTip="Getting the trinket slot in room 'AN_28'."
+			Flag="AN_28-2411-591" State="true"
+		/>
+		<Setting
+			Id="Slot_AN30" Label="Night Garden (7) (AN_30)"
+			ToolTip="Getting the trinket slot in room 'AN_30'."
+			Flag="AN_30-597-617" State="true"
+		/>
+		<Setting
+			Id="Slot_AQ25" Label="Queen's Castle (AQ_25)"
+			ToolTip="Getting the trinket slot in room 'AQ_25'."
+			Flag="AQ_25-4224-1696" State="true"
+		/>
+		<Setting
+			Id="Slot_AB10" Label="The Bog (1) (AB_10)"
+			ToolTip="Getting the trinket slot in room 'AB_10'."
+			Flag="AB_10-1440-625" State="true"
+		/>
+		<Setting
+			Id="Slot_AB13" Label="The Bog (2) (AB_13)"
+			ToolTip="Getting the trinket slot in room 'AB_13'."
+			Flag="AB_13-670-2332" State="true"
+		/>
+		<Setting
+			Id="Slot_AB19" Label="The Bog 31) (AB_19)"
+			ToolTip="Getting the trinket slot in room 'AB_19'."
+			Flag="AB_19-4704-3136" State="true"
+		/>
+		<Setting
+			Id="Slot_AE07" Label="The Deep (1) (AE_07)"
+			ToolTip="Getting the trinket slot in room 'AE_07'."
+			Flag="AE_07-2304-768" State="true"
+		/>
+		<Setting
+			Id="Slot_AE14" Label="The Deep (2) (AE_14)"
+			ToolTip="Getting the trinket slot in room 'AE_14'."
+			Flag="AE_14-2560-2112" State="true"
+		/>
+		<Setting
+			Id="Slot_AK04" Label="The Docks (1) (AK_04)"
+			ToolTip="Getting the trinket slot in room 'AK_04'."
+			Flag="AK_04-4224-2048" State="true"
+		/>
+		<Setting
+			Id="Slot_AK16" Label="The Docks (2) (AK_16)"
+			ToolTip="Getting the trinket slot in room 'AK_16'."
+			Flag="AK_16-6624-1056" State="true"
+		/>
+		<Setting
+			Id="Slot_AK28" Label="The Docks (3) (AK_28)"
+			ToolTip="Getting the trinket slot in room 'AK_28'."
+			Flag="AK_28-3904-1984" State="true"
+		/>
+		<Setting
+			Id="Slot_AP06" Label="The Drains (1) (AP_06)"
+			ToolTip="Getting the trinket slot in room 'AP_06'."
+			Flag="AP_06-1248-1696" State="true"
+		/>
+		<Setting
+			Id="Slot_AP10" Label="The Drains (2) (AP_10)"
+			ToolTip="Getting the trinket slot in room 'AP_10'."
+			Flag="AP_10-864-3584" State="true"
+		/>
+		<Setting
+			Id="Slot_AP18" Label="The Drains (3) (AP_18)"
+			ToolTip="Getting the trinket slot in room 'AP_18'."
+			Flag="AP_18-2588-1631" State="true"
+		/>
+		<Setting
+			Id="Slot_AP19" Label="The Drains (4) (AP_19)"
+			ToolTip="Getting the trinket slot in room 'AP_19'."
+			Flag="AP_19-4459-265" State="true"
+		/>
+		<Setting
+			Id="Slot_AP25" Label="The Drains (5) (AP_25)"
+			ToolTip="Getting the trinket slot in room 'AP_25'."
+			Flag="AP_25-2944-896" State="true"
+		/>
+		<Setting
+			Id="Slot_AP33" Label="The Drains (6) (AP_33)"
+			ToolTip="Getting the trinket slot in room 'AP_33'."
+			Flag="AP_33-3936-3136" State="true"
+		/>
+		<Setting
+			Id="Slot_AW01" Label="Webdrench Inn (1) (AW_01)"
+			ToolTip="Getting the trinket slot in room 'AW_01'."
+			Flag="AW_01-672-480" State="true"
+		/>
+		<Setting
+			Id="Slot_AW02" Label="Webdrench Inn (2) (AW_02)"
+			ToolTip="Getting the trinket slot in room 'AW_02'."
+			Flag="AW_02-3648-2368" State="true"
+		/>
+		<Setting
+			Id="Slot_AW05" Label="Webdrench Inn (3) (AW_05)"
+			ToolTip="Getting the trinket slot in room 'AW_05'."
+			Flag="AW_05-1152-864" State="true"
+		/>
+	</Setting>
+	<Setting Id="Arenas" Label="Arenas" State="false" ToolTip="Split upon beating an arena.">
+		<Setting
+			Id="Arena_AF17" Label="Autumn Forest (AF_17)"
+			ToolTip="Beating the arena in 'Autumn Forest'."
+			Flag="AF_17-5936-2016" State="true"
+		/>
+		<Setting
+			Id="Arena_AT05" Label="Burial Vault (AT_05)"
+			ToolTip="Beating the arena in 'Burial Vault'."
+			Flag="AT_05-8160-1984" State="true"
+		/>
+		<Setting
+			Id="Arena_AC14" Label="Dessicated Castle (AC_14)"
+			ToolTip="Beating the arena in 'Dessicated Castle'."
+			Flag="AC_14-2816-1744" State="true"
+		/>
+		<Setting
+			Id="Arena_AU07" Label="Dollmaker's House (AU_07)"
+			ToolTip="Beating the arena in 'Dollmaker's House'."
+			Flag="AU_07-2576-848" State="true"
+		/>
+		<Setting
+			Id="Arena_AD23" Label="GravenValley (AD_23)"
+			ToolTip="Beating the arena in 'GravenValley'."
+			Flag="AD_23-2400-1632" State="true"
+		/>
+		<Setting
+			Id="Arena_AG_08" Label="Lookout Tower (AG_08)"
+			ToolTip="Beating the arena in 'Lookout Tower'."
+			Flag="AG_08-4896-960" State="true"
+		/>
+		<Setting
+			Id="Arena_AN_12" Label="Night Garden (1) (AN_12)"
+			ToolTip="Beating the arena in 'Night Garden' that guards the bird stone."
+			Flag="AN_12-5136-3452" State="true"
+		/>
+		<Setting
+			Id="Arena_AN13" Label="Night Garden (2) (AN_13)"
+			ToolTip="Beating the arena in 'Night Garden' that gives you the 'Oil Vial'."
+			Flag="AN_13-2717-1638" State="true"
+		/>
+		<Setting
+			Id="Arena_AN29" Label="Night Garden (3) (AN_29)"
+			ToolTip="Beating the arena in 'Night Garden' before the lever to 'Autumn Forest'."
+			Flag="AN_29-3536-1680" State="true"
+		/>
+		<Setting
+			Id="Arena_AZ_98" Label="Night Garden (4) (AZ_98)"
+			ToolTip="Beating the gauntlet located before the spirit fragment."
+			Flag="AZ_98-2432-1536" State="true"
+		/>
+		<Setting
+			Id="Arena_AQ27" Label="Queen's Castle (AQ_27)"
+			ToolTip="Beating the arena in 'Queen's Castle'."
+			Flag="AQ_27-2496-1984" State="true"
+		/>
+		<Setting
+			Id="Arena_AB26" Label="The Bog (AB_26)"
+			ToolTip="Beating the arena in 'The Bog'."
+			Flag="AB_26-2688-1952" State="true"
+		/>
+		<Setting
+			Id="Arena_AK_03" Label="The Docks (1) (AK_03)"
+			ToolTip="Beating the arena in 'The Docks' before 'The Barge'."
+			Flag="AK_03-3272-1896" State="true"
+		/>
+		<Setting
+			Id="Arena_AK22" Label="The Docks (2) (AK_22)"
+			ToolTip="Beating the arena in 'The Docks' when climbing up from the second tent."
+			Flag="AK_22-2912-864" State="true"
+		/>
+		<Setting
+			Id="Arena_AP11" Label="The Drains (AP_11)"
+			ToolTip="Beating the arena in 'The Drains'."
+			Flag="AP_11-2496-1920" State="true"
+		/>
+		<Setting
+			Id="Arena_AW18" Label="Webdrench Inn (AW_18)"
+			ToolTip="Beating the arena in 'Webdrench Inn'."
+			Flag="AW_18-2496-1952" State="true"
+		/>
+	</Setting>
+	<Setting
+		Id="Completion" Label="Complete the game at 100%"
+		ToolTip="Split upon reaching 100%."
+		Var="percent" Value="100"
+	/>
+</Settings>
