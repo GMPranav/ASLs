@@ -11,8 +11,6 @@ startup
 #region Memory layout
     // The offsets further down come from the GameMaker runtime and rarely change.
 
-    const int NewGameSong = 79; // sound id that starts playing when something is loaded from menu
-
     // Addresses relative to the module base. They differ between game versions, so init sets them.
     int GlobalsRva   = 0; // -> global scope
     int RoomRva      = 0; // current room index (int)
@@ -20,6 +18,7 @@ startup
     int RoomNamesRva = 0; // -> array of room names, indexed by room
     int MapsRva      = 0; // -> array of the game's ds_maps, indexed by handle
     int VarNamesRva  = 0; // { name pointer, id } records
+    int NewGameSong  = 0; // sound id that starts playing when something is loaded from menu
     const int VarNamesSize = 0x82000;
 
     const int MaxNameLength = 256; // the longest name in this build is 209
@@ -274,6 +273,7 @@ startup
         {
             case 1790787518:
                 gameVersion = "9.30.2026";
+                NewGameSong  = 79;
                 GlobalsRva   = 0x42DA630;
                 RoomRva      = 0x42E7F78;
                 RoomCountRva = 0x4604FE0;
@@ -283,12 +283,23 @@ startup
                 break;
             case 1789487567:
                 gameVersion = "9.14.2026";
+                NewGameSong  = 79;
                 GlobalsRva   = 0x42D24D0;
                 RoomRva      = 0x42DFE18;
                 RoomCountRva = 0x45FCE80;
                 RoomNamesRva = 0x45FCE88;
                 MapsRva      = 0x42D9020;
                 VarNamesRva  = 0x4245000;
+                break;
+            case 1781652921:
+                gameVersion = "DEMO 1.035";
+                NewGameSong  = 75;
+                GlobalsRva   = 0x2A7EAA8;
+                RoomRva      = 0x2D99A38;
+                RoomCountRva = 0x2D9D550;
+                RoomNamesRva = 0x2D9D558;
+                MapsRva      = 0x2A85790;
+                VarNamesRva  = 0x2A0A000;
                 break;
             default:
                 throw new Exception("Unsupported game version, build time " + buildTime);

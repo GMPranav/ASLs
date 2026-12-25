@@ -1622,6 +1622,11 @@
 		/>
 	</Setting>
 	<Setting
+		Id="end_demo" Label="End of Demo"
+		ToolTip="Split when the demo ends."
+		Room="end_demo_room" State="false"
+	/>
+	<Setting
 		Id="Completion" Label="Complete the game at 100%"
 		ToolTip="Split upon reaching 100%."
 		Var="percent" Value="100"
